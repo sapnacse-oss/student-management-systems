@@ -1,0 +1,30 @@
+import csv
+import os
+
+FILE_NAME = "students.csv"
+FIELDS = ["ID", "Name", "Semester", "Department"]
+
+def read_students():
+    if not os.path.exists(FILE_NAME):
+        return []
+    with open(FILE_NAME, mode="r", newline="") as file:
+        return list(csv.DictReader(file))
+
+def save_students(students):
+    with open(FILE_NAME, mode="w", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(students)
+
+def add_student():
+    students = read_students()
+    sid = input("Enter Student ID: ")
+    if any(s["ID"] == sid for s in students):
+        print("Student ID already exists!")
+        return
+    name = input("Enter Name: ")
+    sem = input("Enter Semester: ")
+    dept = input("Enter Department: ")
+    students.append({"ID": sid, "Name": name, "Semester": sem, "Department": dept})
+    save_students(students)
+    print("Student added successfully!")
